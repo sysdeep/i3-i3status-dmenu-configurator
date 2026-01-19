@@ -1,14 +1,14 @@
-import type { FlatTheme } from "../core/i3theme";
+import type { Colors } from "../../core/i3theme";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
 };
 
-export default function Configuration({ colors }: Props) {
+export default function Config({ colors }: Props) {
   const config = make_config_example(colors);
 
   return (
-    <div id='configuration'>
+    <div>
       <h2>~/.config/i3/config</h2>
       <div>
         <pre id='output-i3'>{config}</pre>
@@ -24,7 +24,7 @@ export default function Configuration({ colors }: Props) {
   );
 }
 
-function make_config_example(colors: FlatTheme): string {
+function make_config_example(colors: Colors): string {
   return `
 # class                 border  bground text    indicator child_border
 client.focused          ${colors.client_focused_border} ${colors.client_focused_background} ${colors.client_focused_text} ${colors.client_focused_indicator}   ${colors.client_focused_cborder}

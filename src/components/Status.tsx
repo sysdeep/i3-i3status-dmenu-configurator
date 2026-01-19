@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { FlatTheme } from "../core/i3theme";
+import type { Colors } from "../core/i3theme";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
 };
 
 export default function Status({ colors }: Props) {
@@ -37,7 +37,7 @@ export default function Status({ colors }: Props) {
   };
 
   const bar_style = {
-    "background-color": colors.bar_background,
+    backgroundColor: colors.bar_background,
   };
 
   const status_style = {
@@ -95,8 +95,8 @@ type WorkspaceTileProps = {
 
 function WorkspaceTile({ colors, children }: WorkspaceTileProps) {
   const style = {
-    "border-color": colors.border,
-    "background-color": colors.background,
+    borderColor: colors.border,
+    backgroundColor: colors.background,
     color: colors.text,
   };
   return (

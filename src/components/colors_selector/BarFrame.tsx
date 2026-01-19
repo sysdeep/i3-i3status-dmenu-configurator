@@ -1,10 +1,10 @@
-import type { FlatTheme } from "../../core/i3theme";
+import type { Colors } from "../../core/i3theme";
 import ColorInput from "../ColorInput";
 import { makeColorProp } from "./ColorProperty";
 import SelectorsRow from "./SelectorsRow";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
   onChange: (key: string, value: string) => void;
 };
 
@@ -89,39 +89,43 @@ export default function BarFrame({ colors, onChange }: Props) {
 
       <h2>i3status bar</h2>
       <table>
-        <tr>
-          <td>background</td>
-          <td>
-            <ColorInput onChange={(v) => onChange("bar_background", v)} value={colors.bar_background} />
-          </td>
-        </tr>
+        <tbody>
+          <tr>
+            <td>background</td>
+            <td>
+              <ColorInput onChange={(v) => onChange("bar_background", v)} value={colors.bar_background} />
+            </td>
+          </tr>
 
-        <tr>
-          <td>statusline</td>
-          <td>
-            <ColorInput onChange={(v) => onChange("bar_statusline", v)} value={colors.bar_statusline} />
-          </td>
-        </tr>
+          <tr>
+            <td>statusline</td>
+            <td>
+              <ColorInput onChange={(v) => onChange("bar_statusline", v)} value={colors.bar_statusline} />
+            </td>
+          </tr>
 
-        <tr>
-          <td>separator</td>
-          <td>
-            <ColorInput onChange={(v) => onChange("bar_separator", v)} value={colors.bar_separator} />
-          </td>
-        </tr>
+          <tr>
+            <td>separator</td>
+            <td>
+              <ColorInput onChange={(v) => onChange("bar_separator", v)} value={colors.bar_separator} />
+            </td>
+          </tr>
+        </tbody>
       </table>
       <table id='i3workspaces-input'>
-        <tr>
-          <td>item</td>
-          <td>border</td>
-          <td>bground</td>
-          <td>text</td>
-        </tr>
-        <SelectorsRow title='focused' colors={focused} onChange={(p) => onChange(p.name, p.value)} />
-        <SelectorsRow title='active' colors={active} onChange={(p) => onChange(p.name, p.value)} />
-        <SelectorsRow title='inactive' colors={inactive} onChange={(p) => onChange(p.name, p.value)} />
-        <SelectorsRow title='urgent' colors={urgent} onChange={(p) => onChange(p.name, p.value)} />
-        <SelectorsRow title='binding' colors={binding} onChange={(p) => onChange(p.name, p.value)} />
+        <tbody>
+          <tr>
+            <td>item</td>
+            <td>border</td>
+            <td>bground</td>
+            <td>text</td>
+          </tr>
+          <SelectorsRow title='focused' colors={focused} onChange={(p) => onChange(p.name, p.value)} />
+          <SelectorsRow title='active' colors={active} onChange={(p) => onChange(p.name, p.value)} />
+          <SelectorsRow title='inactive' colors={inactive} onChange={(p) => onChange(p.name, p.value)} />
+          <SelectorsRow title='urgent' colors={urgent} onChange={(p) => onChange(p.name, p.value)} />
+          <SelectorsRow title='binding' colors={binding} onChange={(p) => onChange(p.name, p.value)} />
+        </tbody>
       </table>
     </div>
   );

@@ -1,9 +1,9 @@
-import type { FlatTheme } from "../../core/i3theme";
+import type { Colors } from "../../core/i3theme";
 import BarFrame from "./BarFrame";
 import ClientFrame from "./ClientFrame";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
   onChange: (key: string, value: string) => void;
 };
 

@@ -1,10 +1,10 @@
-import type { FlatTheme } from "../../core/i3theme";
+import type { Colors } from "../../core/i3theme";
 import ColorInput from "../ColorInput";
 import SelectorsRow from "./SelectorsRow";
 import { makeColorProp } from "./ColorProperty";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
   onChange: (key: string, value: string) => void;
 };
 
@@ -59,26 +59,28 @@ export default function ClientFrame({ colors, onChange }: Props) {
     <div>
       <h2>i3 titles - client</h2>
       <table id='i3-input'>
-        <tr>
-          <td>item</td>
-          <td title='line above and below title'>border</td>
-          <td title='background color'>bground</td>
-          <td title='color of text'>text</td>
-          <td title='border color indicating where a new window will open'>indicator</td>
-          <td title='line around window content'>child_border</td>
-        </tr>
-        <SelectorsRow title='focused' colors={focused} onChange={(p) => on_input(p.name, p.value)} />
-        <SelectorsRow title='inactive' colors={inactive} onChange={(p) => on_input(p.name, p.value)} />
-        <SelectorsRow title='unfocused' colors={unfocused} onChange={(p) => on_input(p.name, p.value)} />
-        <SelectorsRow title='urgent' colors={urgent} onChange={(p) => on_input(p.name, p.value)} />
-        <SelectorsRow title='placeholder' colors={placeholder} onChange={(p) => on_input(p.name, p.value)} />
-        <tr className='window'>
-          <td title='space around constrained window (e.g. terminals)'>window</td>
-          <td></td>
-          <td>
-            <ColorInput onChange={(v) => onChange("client_background", v)} value={colors.client_background} />
-          </td>
-        </tr>
+        <tbody>
+          <tr>
+            <td>item</td>
+            <td title='line above and below title'>border</td>
+            <td title='background color'>bground</td>
+            <td title='color of text'>text</td>
+            <td title='border color indicating where a new window will open'>indicator</td>
+            <td title='line around window content'>child_border</td>
+          </tr>
+          <SelectorsRow title='focused' colors={focused} onChange={(p) => on_input(p.name, p.value)} />
+          <SelectorsRow title='inactive' colors={inactive} onChange={(p) => on_input(p.name, p.value)} />
+          <SelectorsRow title='unfocused' colors={unfocused} onChange={(p) => on_input(p.name, p.value)} />
+          <SelectorsRow title='urgent' colors={urgent} onChange={(p) => on_input(p.name, p.value)} />
+          <SelectorsRow title='placeholder' colors={placeholder} onChange={(p) => on_input(p.name, p.value)} />
+          <tr className='window'>
+            <td title='space around constrained window (e.g. terminals)'>window</td>
+            <td></td>
+            <td>
+              <ColorInput onChange={(v) => onChange("client_background", v)} value={colors.client_background} />
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
   );

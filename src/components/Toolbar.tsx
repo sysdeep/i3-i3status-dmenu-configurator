@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import type { FlatTheme } from "../core/i3theme";
+import type { Colors } from "../core/i3theme";
 
 type Props = {
-  colors: FlatTheme;
+  colors: Colors;
 };
 
 export default function Toolbar({ colors }: Props) {
@@ -66,20 +66,22 @@ export default function Toolbar({ colors }: Props) {
       </div> */}
       <div id='windows'>
         <table width='100%' cellPadding='0' cellSpacing='0'>
-          <tr className='titles'>
-            <TitleTile color={focused}>focused window</TitleTile>
-            <TitleTile color={focused_inactive}>inactive window</TitleTile>
-            <TitleTile color={unfocused}>unfocused window</TitleTile>
-            <TitleTile color={urgent}>urgent window</TitleTile>
-            <TitleTile color={placeholder}>placeholder window</TitleTile>
-          </tr>
-          <tr className='windows'>
-            <WindowTile color={focused} background={colors.client_background} />
-            <WindowTile color={focused_inactive} background={colors.client_background} />
-            <WindowTile color={unfocused} background={colors.client_background} />
-            <WindowTile color={urgent} background={colors.client_background} />
-            <WindowTile color={placeholder} background={colors.client_background} />
-          </tr>
+          <tbody>
+            <tr className='titles'>
+              <TitleTile color={focused}>focused window</TitleTile>
+              <TitleTile color={focused_inactive}>inactive window</TitleTile>
+              <TitleTile color={unfocused}>unfocused window</TitleTile>
+              <TitleTile color={urgent}>urgent window</TitleTile>
+              <TitleTile color={placeholder}>placeholder window</TitleTile>
+            </tr>
+            <tr className='windows'>
+              <WindowTile color={focused} background={colors.client_background} />
+              <WindowTile color={focused_inactive} background={colors.client_background} />
+              <WindowTile color={unfocused} background={colors.client_background} />
+              <WindowTile color={urgent} background={colors.client_background} />
+              <WindowTile color={placeholder} background={colors.client_background} />
+            </tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -94,9 +96,9 @@ type TitleTileProps = {
 
 function TitleTile({ color, children }: TitleTileProps) {
   const style = {
-    "border-top-color": color.border,
-    "border-bottom-color": color.border,
-    "background-color": color.background,
+    borderTopColor: color.border,
+    borderBottomColor: color.border,
+    backgroundColor: color.background,
     color: color.text,
   };
 
@@ -115,10 +117,10 @@ type WindowTileProps = {
 
 function WindowTile({ color, background }: WindowTileProps) {
   const style = {
-    "border-left-color": color.border,
-    "border-right-color": color.border,
-    "border-bottom-color": color.border,
-    "background-color": background,
+    borderLeftColor: color.border,
+    borderRightColor: color.border,
+    borderBottomColor: color.border,
+    backgroundColor: background,
   };
 
   return (
